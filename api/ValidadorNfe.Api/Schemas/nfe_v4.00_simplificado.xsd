@@ -1,0 +1,788 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns="http://www.portalfiscal.inf.br/nfe"
+           targetNamespace="http://www.portalfiscal.inf.br/nfe"
+           elementFormDefault="qualified"
+           attributeFormDefault="unqualified">
+
+  <xs:element name="nfeProc">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="NFe"/>
+        <xs:element name="protNFe" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:any processContents="skip" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+            <xs:anyAttribute processContents="skip"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="versao" type="TVerNFe" use="required"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="NFe" type="TNFe"/>
+
+  <xs:complexType name="TNFe">
+    <xs:sequence>
+      <xs:element name="infNFe">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="ide" type="TIde"/>
+            <xs:element name="emit" type="TEmit"/>
+            <xs:element name="dest" type="TDest" minOccurs="0"/>
+            <xs:element name="det" type="TDet" maxOccurs="990"/>
+            <xs:element name="total" type="TTotal"/>
+            <xs:element name="transp" type="TTransp"/>
+            <xs:element name="cobr" type="TLivre" minOccurs="0"/>
+            <xs:element name="pag" type="TPag"/>
+            <xs:element name="infAdic" type="TLivre" minOccurs="0"/>
+            <xs:element name="infRespTec" type="TLivre" minOccurs="0"/>
+          </xs:sequence>
+          <xs:attribute name="versao" type="TVerNFe" use="required"/>
+          <xs:attribute name="Id" use="required">
+            <xs:simpleType>
+              <xs:restriction base="xs:ID">
+                <xs:pattern value="NFe[0-9]{44}"/>
+              </xs:restriction>
+            </xs:simpleType>
+          </xs:attribute>
+        </xs:complexType>
+      </xs:element>
+      <xs:any namespace="http://www.w3.org/2000/09/xmldsig#" processContents="skip" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="TIde">
+    <xs:sequence>
+      <xs:element name="cUF" type="TCodUfIBGE"/>
+      <xs:element name="cNF">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:pattern value="[0-9]{8}"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="natOp" type="TStr60"/>
+      <xs:element name="mod">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="55"/>
+            <xs:enumeration value="65"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="serie">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:pattern value="0|[1-9]{1}[0-9]{0,2}"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="nNF">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:pattern value="[1-9]{1}[0-9]{0,8}"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="dhEmi" type="TDataHoraUTC"/>
+      <xs:element name="dhSaiEnt" type="TDataHoraUTC" minOccurs="0"/>
+      <xs:element name="tpNF" type="T01"/>
+      <xs:element name="idDest">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:pattern value="[1-3]"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="cMunFG" type="TCodMun"/>
+      <xs:element name="tpImp">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:pattern value="[0-5]"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="tpEmis">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:pattern value="[1-9]"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="cDV">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:pattern value="[0-9]"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="tpAmb">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="1"/>
+            <xs:enumeration value="2"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="finNFe">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:pattern value="[1-4]"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="indFinal" type="T01"/>
+      <xs:element name="indPres">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:pattern value="[0-5]|9"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="indIntermed" type="T01" minOccurs="0"/>
+      <xs:element name="procEmi">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:pattern value="[0-3]"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="verProc" type="TStr20"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="TEmit">
+    <xs:sequence>
+      <xs:choice>
+        <xs:element name="CNPJ" type="TCnpj"/>
+        <xs:element name="CPF" type="TCpf"/>
+      </xs:choice>
+      <xs:element name="xNome" type="TStr60"/>
+      <xs:element name="xFant" type="TStr60" minOccurs="0"/>
+      <xs:element name="enderEmit" type="TEndereco"/>
+      <xs:element name="IE">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:pattern value="[0-9]{2,14}|ISENTO"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="IEST" type="TStr20" minOccurs="0"/>
+      <xs:element name="CRT">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:pattern value="[1-4]"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="TDest">
+    <xs:sequence>
+      <xs:choice>
+        <xs:element name="CNPJ" type="TCnpj"/>
+        <xs:element name="CPF" type="TCpf"/>
+        <xs:element name="idEstrangeiro" type="TStr20"/>
+      </xs:choice>
+      <xs:element name="xNome" type="TStr60" minOccurs="0"/>
+      <xs:element name="enderDest" type="TEndereco" minOccurs="0"/>
+      <xs:element name="indIEDest">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="1"/>
+            <xs:enumeration value="2"/>
+            <xs:enumeration value="9"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="IE" minOccurs="0">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:pattern value="[0-9]{2,14}"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="email" type="TStr60" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="TEndereco">
+    <xs:sequence>
+      <xs:element name="xLgr" type="TStr60"/>
+      <xs:element name="nro" type="TStr60"/>
+      <xs:element name="xCpl" type="TStr60" minOccurs="0"/>
+      <xs:element name="xBairro" type="TStr60"/>
+      <xs:element name="cMun" type="TCodMun"/>
+      <xs:element name="xMun" type="TStr60"/>
+      <xs:element name="UF" type="TUf"/>
+      <xs:element name="CEP" minOccurs="0">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:pattern value="[0-9]{8}"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="cPais" type="TStr20" minOccurs="0"/>
+      <xs:element name="xPais" type="TStr60" minOccurs="0"/>
+      <xs:element name="fone" minOccurs="0">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:pattern value="[0-9]{6,14}"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="TDet">
+    <xs:sequence>
+      <xs:element name="prod" type="TProd"/>
+      <xs:element name="imposto" type="TImposto"/>
+      <xs:element name="infAdProd" type="TStr500" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="nItem" use="required">
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:pattern value="[1-9]{1}[0-9]{0,1}|[1-8]{1}[0-9]{2}|[9]{1}[0-8]{1}[0-9]{1}|[9]{1}[9]{1}[0]{1}"/>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
+  </xs:complexType>
+
+  <xs:complexType name="TProd">
+    <xs:sequence>
+      <xs:element name="cProd" type="TStr60"/>
+      <xs:element name="cEAN" type="TGtin"/>
+      <xs:element name="xProd" type="TStr120"/>
+      <xs:element name="NCM">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:pattern value="[0-9]{2}|[0-9]{8}"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="CEST" minOccurs="0">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:pattern value="[0-9]{7}"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="cBenef" type="TStr20" minOccurs="0"/>
+      <xs:element name="EXTIPI" minOccurs="0">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:pattern value="[0-9]{2,3}"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="CFOP">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:pattern value="[123567][0-9]{3}"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="uCom" type="TStr6"/>
+      <xs:element name="qCom" type="TDec_1104v"/>
+      <xs:element name="vUnCom" type="TDec_1110v"/>
+      <xs:element name="vProd" type="TDec_1302"/>
+      <xs:element name="cEANTrib" type="TGtin"/>
+      <xs:element name="uTrib" type="TStr6"/>
+      <xs:element name="qTrib" type="TDec_1104v"/>
+      <xs:element name="vUnTrib" type="TDec_1110v"/>
+      <xs:element name="vFrete" type="TDec_1302Opc" minOccurs="0"/>
+      <xs:element name="vSeg" type="TDec_1302Opc" minOccurs="0"/>
+      <xs:element name="vDesc" type="TDec_1302Opc" minOccurs="0"/>
+      <xs:element name="vOutro" type="TDec_1302Opc" minOccurs="0"/>
+      <xs:element name="indTot" type="T01"/>
+      <xs:element name="xPed" type="TStr20" minOccurs="0"/>
+      <xs:element name="nItemPed" minOccurs="0">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:pattern value="[0-9]{1,6}"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="TImposto">
+    <xs:sequence>
+      <xs:element name="vTotTrib" type="TDec_1302" minOccurs="0"/>
+      <xs:element name="ICMS" type="TIcms"/>
+      <xs:element name="IPI" type="TIpi" minOccurs="0"/>
+      <xs:element name="PIS" type="TLivre" minOccurs="0"/>
+      <xs:element name="COFINS" type="TLivre" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="TIcms">
+    <xs:choice>
+      <xs:element name="ICMS00">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="orig" type="TOrig"/>
+            <xs:element name="CST" type="TCst" fixed="00"/>
+            <xs:element name="modBC" type="TModBC"/>
+            <xs:element name="vBC" type="TDec_1302"/>
+            <xs:element name="pICMS" type="TDec_0302a04"/>
+            <xs:element name="vICMS" type="TDec_1302"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ICMS10">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="orig" type="TOrig"/>
+            <xs:element name="CST" type="TCst" fixed="10"/>
+            <xs:element name="modBC" type="TModBC"/>
+            <xs:element name="vBC" type="TDec_1302"/>
+            <xs:element name="pICMS" type="TDec_0302a04"/>
+            <xs:element name="vICMS" type="TDec_1302"/>
+            <xs:group ref="GrupoST"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ICMS20">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="orig" type="TOrig"/>
+            <xs:element name="CST" type="TCst" fixed="20"/>
+            <xs:element name="modBC" type="TModBC"/>
+            <xs:element name="pRedBC" type="TDec_0302a04"/>
+            <xs:element name="vBC" type="TDec_1302"/>
+            <xs:element name="pICMS" type="TDec_0302a04"/>
+            <xs:element name="vICMS" type="TDec_1302"/>
+            <xs:group ref="GrupoDesoneracao" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ICMS40">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="orig" type="TOrig"/>
+            <xs:element name="CST">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="40"/>
+                  <xs:enumeration value="41"/>
+                  <xs:enumeration value="50"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:element>
+            <xs:group ref="GrupoDesoneracao" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ICMS60">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="orig" type="TOrig"/>
+            <xs:element name="CST" type="TCst" fixed="60"/>
+            <xs:element name="vBCSTRet" type="TDec_1302" minOccurs="0"/>
+            <xs:element name="pST" type="TDec_0302a04" minOccurs="0"/>
+            <xs:element name="vICMSSubstituto" type="TDec_1302" minOccurs="0"/>
+            <xs:element name="vICMSSTRet" type="TDec_1302" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ICMS90">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="orig" type="TOrig"/>
+            <xs:element name="CST" type="TCst" fixed="90"/>
+            <xs:sequence minOccurs="0">
+              <xs:element name="modBC" type="TModBC"/>
+              <xs:element name="vBC" type="TDec_1302"/>
+              <xs:element name="pRedBC" type="TDec_0302a04" minOccurs="0"/>
+              <xs:element name="pICMS" type="TDec_0302a04"/>
+              <xs:element name="vICMS" type="TDec_1302"/>
+            </xs:sequence>
+            <xs:group ref="GrupoST" minOccurs="0"/>
+            <xs:group ref="GrupoDesoneracao" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ICMSSN101">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="orig" type="TOrig"/>
+            <xs:element name="CSOSN" type="TCst" fixed="101"/>
+            <xs:element name="pCredSN" type="TDec_0302a04"/>
+            <xs:element name="vCredICMSSN" type="TDec_1302"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ICMSSN102">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="orig" type="TOrig"/>
+            <xs:element name="CSOSN">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="102"/>
+                  <xs:enumeration value="103"/>
+                  <xs:enumeration value="300"/>
+                  <xs:enumeration value="400"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:choice>
+  </xs:complexType>
+
+  <xs:group name="GrupoST">
+    <xs:sequence>
+      <xs:element name="modBCST">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:pattern value="[0-6]"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="pMVAST" type="TDec_0302a04" minOccurs="0"/>
+      <xs:element name="pRedBCST" type="TDec_0302a04" minOccurs="0"/>
+      <xs:element name="vBCST" type="TDec_1302"/>
+      <xs:element name="pICMSST" type="TDec_0302a04"/>
+      <xs:element name="vICMSST" type="TDec_1302"/>
+    </xs:sequence>
+  </xs:group>
+
+  <xs:group name="GrupoDesoneracao">
+    <xs:sequence>
+      <xs:element name="vICMSDeson" type="TDec_1302"/>
+      <xs:element name="motDesICMS">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:pattern value="[0-9]{1,2}"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+    </xs:sequence>
+  </xs:group>
+
+  <xs:complexType name="TIpi">
+    <xs:sequence>
+      <xs:element name="CNPJProd" type="TCnpj" minOccurs="0"/>
+      <xs:element name="cEnq">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:pattern value="[0-9]{3}"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:choice>
+        <xs:element name="IPITrib">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="CST">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:enumeration value="00"/>
+                    <xs:enumeration value="49"/>
+                    <xs:enumeration value="50"/>
+                    <xs:enumeration value="99"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:choice>
+                <xs:sequence>
+                  <xs:element name="vBC" type="TDec_1302"/>
+                  <xs:element name="pIPI" type="TDec_0302a04"/>
+                </xs:sequence>
+                <xs:sequence>
+                  <xs:element name="qUnid" type="TDec_1104v"/>
+                  <xs:element name="vUnid" type="TDec_1104v"/>
+                </xs:sequence>
+              </xs:choice>
+              <xs:element name="vIPI" type="TDec_1302"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="IPINT">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="CST">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:pattern value="0[1-5]|5[1-5]"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="TTotal">
+    <xs:sequence>
+      <xs:element name="ICMSTot">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="vBC" type="TDec_1302"/>
+            <xs:element name="vICMS" type="TDec_1302"/>
+            <xs:element name="vICMSDeson" type="TDec_1302"/>
+            <xs:element name="vFCP" type="TDec_1302"/>
+            <xs:element name="vBCST" type="TDec_1302"/>
+            <xs:element name="vST" type="TDec_1302"/>
+            <xs:element name="vFCPST" type="TDec_1302"/>
+            <xs:element name="vFCPSTRet" type="TDec_1302"/>
+            <xs:element name="vProd" type="TDec_1302"/>
+            <xs:element name="vFrete" type="TDec_1302"/>
+            <xs:element name="vSeg" type="TDec_1302"/>
+            <xs:element name="vDesc" type="TDec_1302"/>
+            <xs:element name="vII" type="TDec_1302"/>
+            <xs:element name="vIPI" type="TDec_1302"/>
+            <xs:element name="vIPIDevol" type="TDec_1302"/>
+            <xs:element name="vPIS" type="TDec_1302"/>
+            <xs:element name="vCOFINS" type="TDec_1302"/>
+            <xs:element name="vOutro" type="TDec_1302"/>
+            <xs:element name="vNF" type="TDec_1302"/>
+            <xs:element name="vTotTrib" type="TDec_1302" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="TTransp">
+    <xs:sequence>
+      <xs:element name="modFrete">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:pattern value="[0-4]|9"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:any processContents="skip" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="TPag">
+    <xs:sequence>
+      <xs:element name="detPag" maxOccurs="100">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="indPag" type="T01" minOccurs="0"/>
+            <xs:element name="tPag">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:pattern value="[0-9]{2}"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:element>
+            <xs:element name="xPag" type="TStr60" minOccurs="0"/>
+            <xs:element name="vPag" type="TDec_1302"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="vTroco" type="TDec_1302" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="TLivre">
+    <xs:sequence>
+      <xs:any processContents="skip" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:simpleType name="TVerNFe">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="4\.00"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TCnpj">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[0-9]{14}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TCpf">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[0-9]{11}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TCodMun">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[0-9]{7}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TGtin">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="SEM GTIN|[0-9]{8}|[0-9]{12,14}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="T01">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="0"/>
+      <xs:enumeration value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TOrig">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[0-8]"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TCst">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[0-9]{2,3}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TModBC">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[0-3]"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TDataHoraUTC">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9][+\-](0[0-9]|1[0-2]):00"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TDec_1302">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="0|0\.[0-9]{2}|[1-9]{1}[0-9]{0,12}(\.[0-9]{2})?"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TDec_1302Opc">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="0\.[0-9]{1}[1-9]{1}|0\.[1-9]{1}[0-9]{1}|[1-9]{1}[0-9]{0,12}(\.[0-9]{2})?"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TDec_0302a04">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="0|0\.[0-9]{2,4}|[1-9]{1}[0-9]{0,2}(\.[0-9]{2,4})?"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TDec_1104v">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="0|0\.[0-9]{1,4}|[1-9]{1}[0-9]{0,10}(\.[0-9]{1,4})?"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TDec_1110v">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="0|0\.[0-9]{1,10}|[1-9]{1}[0-9]{0,10}(\.[0-9]{1,10})?"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TStr6">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="6"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TStr20">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="20"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TStr60">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="2"/>
+      <xs:maxLength value="60"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TStr120">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="120"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TStr500">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="500"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TUf">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="AC"/>
+      <xs:enumeration value="AL"/>
+      <xs:enumeration value="AM"/>
+      <xs:enumeration value="AP"/>
+      <xs:enumeration value="BA"/>
+      <xs:enumeration value="CE"/>
+      <xs:enumeration value="DF"/>
+      <xs:enumeration value="ES"/>
+      <xs:enumeration value="GO"/>
+      <xs:enumeration value="MA"/>
+      <xs:enumeration value="MG"/>
+      <xs:enumeration value="MS"/>
+      <xs:enumeration value="MT"/>
+      <xs:enumeration value="PA"/>
+      <xs:enumeration value="PB"/>
+      <xs:enumeration value="PE"/>
+      <xs:enumeration value="PI"/>
+      <xs:enumeration value="PR"/>
+      <xs:enumeration value="RJ"/>
+      <xs:enumeration value="RN"/>
+      <xs:enumeration value="RO"/>
+      <xs:enumeration value="RR"/>
+      <xs:enumeration value="RS"/>
+      <xs:enumeration value="SC"/>
+      <xs:enumeration value="SE"/>
+      <xs:enumeration value="SP"/>
+      <xs:enumeration value="TO"/>
+      <xs:enumeration value="EX"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TCodUfIBGE">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="11"/>
+      <xs:enumeration value="12"/>
+      <xs:enumeration value="13"/>
+      <xs:enumeration value="14"/>
+      <xs:enumeration value="15"/>
+      <xs:enumeration value="16"/>
+      <xs:enumeration value="17"/>
+      <xs:enumeration value="21"/>
+      <xs:enumeration value="22"/>
+      <xs:enumeration value="23"/>
+      <xs:enumeration value="24"/>
+      <xs:enumeration value="25"/>
+      <xs:enumeration value="26"/>
+      <xs:enumeration value="27"/>
+      <xs:enumeration value="28"/>
+      <xs:enumeration value="29"/>
+      <xs:enumeration value="31"/>
+      <xs:enumeration value="32"/>
+      <xs:enumeration value="33"/>
+      <xs:enumeration value="35"/>
+      <xs:enumeration value="41"/>
+      <xs:enumeration value="42"/>
+      <xs:enumeration value="43"/>
+      <xs:enumeration value="50"/>
+      <xs:enumeration value="51"/>
+      <xs:enumeration value="52"/>
+      <xs:enumeration value="53"/>
+    </xs:restriction>
+  </xs:simpleType>
+</xs:schema>
