@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NFe xmlns="http://www.portalfiscal.inf.br/nfe">
+  <infNFe versao="4.00" Id="NFe42261219573304000176550010000207741618304729">
+    <ide>
+      <cUF>42</cUF>
+      <cNF>61830472</cNF>
+      <natOp>VENDA DE PRODUCAO DO ESTABELECIMENTO</natOp>
+      <mod>55</mod>
+      <serie>1</serie>
+      <nNF>20774</nNF>
+      <dhEmi>2026-12-07T16:20:05-03:00</dhEmi>
+      <dhSaiEnt>2026-12-07T16:20:05-03:00</dhSaiEnt>
+      <tpNF>1</tpNF>
+      <idDest>1</idDest>
+      <cMunFG>4209102</cMunFG>
+      <tpImp>1</tpImp>
+      <tpEmis>1</tpEmis>
+      <cDV>9</cDV>
+      <tpAmb>2</tpAmb>
+      <finNFe>1</finNFe>
+      <indFinal>0</indFinal>
+      <indPres>1</indPres>
+      <procEmi>0</procEmi>
+      <verProc>ERP 2.4.1</verProc>
+    </ide>
+    <emit>
+      <CNPJ>19573304000176</CNPJ>
+      <xNome>MOVEIS CARVALHO INDUSTRIA LTDA</xNome>
+      <xFant>CARVALHO MOVEIS</xFant>
+      <enderEmit>
+        <xLgr>RUA DONA FRANCISCA</xLgr>
+        <nro>8300</nro>
+        <xBairro>ZONA INDUSTRIAL NORTE</xBairro>
+        <cMun>4209102</cMun>
+        <xMun>JOINVILLE</xMun>
+        <UF>SC</UF>
+        <CEP>89219600</CEP>
+        <cPais>1058</cPais>
+        <xPais>BRASIL</xPais>
+      </enderEmit>
+      <IE>258371490</IE>
+      <CRT>3</CRT>
+    </emit>
+    <dest>
+      <CNPJ>36120587000110</CNPJ>
+      <xNome>ESCRITORIO MODELO MOVEIS CORPORATIVOS LTDA</xNome>
+      <enderDest>
+        <xLgr>RUA FELIPE SCHMIDT</xLgr>
+        <nro>515</nro>
+        <xBairro>CENTRO</xBairro>
+        <cMun>4205407</cMun>
+        <xMun>FLORIANOPOLIS</xMun>
+        <UF>SC</UF>
+        <CEP>88010001</CEP>
+        <cPais>1058</cPais>
+        <xPais>BRASIL</xPais>
+      </enderDest>
+      <indIEDest>1</indIEDest>
+      <IE>257904183</IE>
+    </dest>
+    <det nItem="1">
+      <prod>
+        <cProd>CAD-GIR-PRES</cProd>
+        <cEAN>SEM GTIN</cEAN>
+        <xProd>CADEIRA GIRATORIA PRESIDENTE COURINO</xProd>
+        <NCM>94013900</NCM>
+        <CFOP>5101</CFOP>
+        <uCom>UN</uCom>
+        <qCom>10.0000</qCom>
+        <vUnCom>489.0000000000</vUnCom>
+        <vProd>4890.00</vProd>
+        <cEANTrib>SEM GTIN</cEANTrib>
+        <uTrib>UN</uTrib>
+        <qTrib>10.0000</qTrib>
+        <vUnTrib>489.0000000000</vUnTrib>
+        <indTot>1</indTot>
+      </prod>
+      <imposto>
+        <ICMS>
+          <ICMS00>
+            <orig>0</orig>
+            <CST>00</CST>
+            <modBC>3</modBC>
+            <vBC>4890.00</vBC>
+            <pICMS>17.0000</pICMS>
+            <vICMS>880.20</vICMS>
+          </ICMS00>
+        </ICMS>
+        <IPI>
+          <cEnq>999</cEnq>
+          <IPITrib>
+            <CST>50</CST>
+            <vBC>4890.00</vBC>
+            <pIPI>5.0000</pIPI>
+            <vIPI>244.50</vIPI>
+          </IPITrib>
+        </IPI>
+      </imposto>
+    </det>
+    <det nItem="2">
+      <prod>
+        <cProd>MES-REU-8L</cProd>
+        <cEAN>SEM GTIN</cEAN>
+        <xProd>MESA DE REUNIAO 8 LUGARES MDF</xProd>
+        <NCM>94033000</NCM>
+        <CFOP>5101</CFOP>
+        <uCom>UN</uCom>
+        <qCom>4.0000</qCom>
+        <vUnCom>1250.0000000000</vUnCom>
+        <vProd>5000.00</vProd>
+        <cEANTrib>SEM GTIN</cEANTrib>
+        <uTrib>UN</uTrib>
+        <qTrib>4.0000</qTrib>
+        <vUnTrib>1250.0000000000</vUnTrib>
+        <vFrete>120.00</vFrete>
+        <indTot>1</indTot>
+      </prod>
+      <imposto>
+        <ICMS>
+          <ICMS00>
+            <orig>0</orig>
+            <CST>00</CST>
+            <modBC>3</modBC>
+            <vBC>5000.00</vBC>
+            <pICMS>17.0000</pICMS>
+            <vICMS>850.00</vICMS>
+          </ICMS00>
+        </ICMS>
+        <IPI>
+          <cEnq>999</cEnq>
+          <IPITrib>
+            <CST>50</CST>
+            <vBC>5120.00</vBC>
+            <pIPI>5.0000</pIPI>
+            <vIPI>256.00</vIPI>
+          </IPITrib>
+        </IPI>
+      </imposto>
+    </det>
+    <total>
+      <ICMSTot>
+        <vBC>9890.00</vBC>
+        <vICMS>1730.20</vICMS>
+        <vICMSDeson>0.00</vICMSDeson>
+        <vFCP>0.00</vFCP>
+        <vBCST>0.00</vBCST>
+        <vST>0.00</vST>
+        <vFCPST>0.00</vFCPST>
+        <vFCPSTRet>0.00</vFCPSTRet>
+        <vProd>9890.00</vProd>
+        <vFrete>120.00</vFrete>
+        <vSeg>0.00</vSeg>
+        <vDesc>0.00</vDesc>
+        <vII>0.00</vII>
+        <vIPI>500.50</vIPI>
+        <vIPIDevol>0.00</vIPIDevol>
+        <vPIS>0.00</vPIS>
+        <vCOFINS>0.00</vCOFINS>
+        <vOutro>0.00</vOutro>
+        <vNF>10510.50</vNF>
+      </ICMSTot>
+    </total>
+    <transp>
+      <modFrete>0</modFrete>
+    </transp>
+    <pag>
+      <detPag>
+        <indPag>1</indPag>
+        <tPag>15</tPag>
+        <vPag>10510.50</vPag>
+      </detPag>
+    </pag>
+    <infAdic>
+      <infCpl>Documento emitido em ambiente de homologacao</infCpl>
+    </infAdic>
+  </infNFe>
+</NFe>
